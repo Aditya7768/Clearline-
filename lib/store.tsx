@@ -217,31 +217,24 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     Date.now()
   );
 
-  const [isAuthenticated, setIsAuthenticated] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
   const [profile, setProfile] = useState<Profile>(DEFAULT_PROFILE);
   const [ruleVersions, setRuleVersions] = useState<RuleVersion[]>(
     INITIAL_RULE_VERSIONS
   );
   const [tags, setTags] = useState<TagItem[]>(INITIAL_TAGS);
-  const [importLogs, setImportLogs] = useState<ImportLog[]>(INITIAL_IMPORT_LOGS);
+  const [importLogs, setImportLogs] = useState<ImportLog[]>([]);
   const [brokerConnections, setBrokerConnections] = useState<
     BrokerConnection[]
-  >(INITIAL_BROKER_CONNECTIONS);
+  >([]);
   const [tagReports, setTagReports] = useState<PersistedState["tagReports"]>(
     []
   );
 
-  const [newsEvents, setNewsEvents] = useState<NewsEvent[]>(() =>
-    buildInitialNewsEvents(new Date().toISOString())
-  );
-  const [headlines, setHeadlines] = useState<HeadlineItem[]>(() =>
-    buildInitialHeadlines(new Date().toISOString())
-  );
-  const [trades, setTrades] = useState<Trade[]>(() => {
-    const initialEvents = buildInitialNewsEvents(new Date().toISOString());
-    return buildInitialTrades(new Date().toISOString(), initialEvents);
-  });
+  const [newsEvents, setNewsEvents] = useState<NewsEvent[]>([]);
+  const [headlines, setHeadlines] = useState<HeadlineItem[]>([]);
+  const [trades, setTrades] = useState<Trade[]>([]);
 
   // Shared topbar state
   const [dateRange, setDateRange] = useState<DateRangePreset>("30d");
@@ -617,13 +610,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       if (saved.brokeRules.length > 0) {
         pushToast({
           tone: "warning",
-          title: `Trade saved — ${saved.brokeRules.length} rule break${saved.brokeRules.length > 1 ? "s" : ""}`,
+          title: `Trade saved â€” ${saved.brokeRules.length} rule break${saved.brokeRules.length > 1 ? "s" : ""}`,
           message: saved.brokeRules.map((b) => b.label).join(", "),
         });
       } else {
         pushToast({
           tone: "positive",
-          title: "Trade saved — Within rules",
+          title: "Trade saved â€” Within rules",
           message: `${saved.symbol} ${saved.direction} (${saved.lots} lots) passed all active checks.`,
         });
       }
@@ -859,7 +852,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       pushToast({
         tone: ruleBreaksCount > 0 ? "warning" : "positive",
         title: `Imported ${newRows.length} trades`,
-        message: `${params.skippedCount} duplicates skipped · ${ruleBreaksCount} with rule breaks.`,
+        message: `${params.skippedCount} duplicates skipped Â· ${ruleBreaksCount} with rule breaks.`,
       });
 
       return { addedCount: newRows.length, ruleBreaksCount };
