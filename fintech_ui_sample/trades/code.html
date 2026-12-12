@@ -1,0 +1,461 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trades — Clearline</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'positive': '#15803D',
+        'on-positive': '#FFFFFF',
+        'positive-container': '#DCFCE7',
+        'on-positive-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'negative': '#BA1A1A',
+        'on-negative': '#FFFFFF',
+        'negative-container': '#FFDAD6',
+        'on-negative-container': '#93000A',
+        'light-primary': '#00355F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F4C81',
+        'light-on-primary-container': '#EAF1FF',
+        'light-secondary': '#4F6076',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D2E4FF',
+        'light-on-secondary-container': '#203146',
+        'light-tertiary': '#532800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#743B00',
+        'light-on-tertiary-container': '#FFDCC4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FE',
+        'light-on-background': '#191C1F',
+        'light-surface': '#F9F9FE',
+        'light-surface-dim': '#D9DADF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F8',
+        'light-surface-container': '#EDEDF3',
+        'light-surface-container-high': '#E7E8ED',
+        'light-surface-container-highest': '#E2E2E7',
+        'light-on-surface': '#191C1F',
+        'light-surface-variant': '#DEE2ED',
+        'light-on-surface-variant': '#42474F',
+        'light-outline': '#727780',
+        'light-outline-variant': '#C2C7D1',
+        'light-inverse-surface': '#2E3034',
+        'light-inverse-on-surface': '#F0F0F5',
+        'light-inverse-primary': '#A0C9FF',
+        'dark-primary': '#A0C9FF',
+        'dark-on-primary': '#00325A',
+        'dark-primary-container': '#0F4C81',
+        'dark-on-primary-container': '#EAF1FF',
+        'dark-secondary': '#B6C8E2',
+        'dark-on-secondary': '#203146',
+        'dark-secondary-container': '#37485E',
+        'dark-on-secondary-container': '#D2E4FF',
+        'dark-tertiary': '#FFB780',
+        'dark-on-tertiary': '#4E2600',
+        'dark-tertiary-container': '#743B00',
+        'dark-on-tertiary-container': '#FFDCC4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111317',
+        'dark-on-background': '#E2E2E7',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#111317',
+        'dark-surface-bright': '#37393D',
+        'dark-surface-container-lowest': '#0C0E12',
+        'dark-surface-container-low': '#191C1F',
+        'dark-surface-container': '#1D2023',
+        'dark-surface-container-high': '#282A2E',
+        'dark-surface-container-highest': '#333539',
+        'dark-on-surface': '#E2E2E7',
+        'dark-surface-variant': '#42474F',
+        'dark-on-surface-variant': '#C2C7D1',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#42474F',
+        'dark-inverse-surface': '#E2E2E7',
+        'dark-inverse-on-surface': '#2E3034',
+        'dark-inverse-primary': '#2D6197',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'card-pad': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col md:flex-row pb-24 md:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Desktop Sidebar (240px fixed, identical shell) -->
+  <aside class="hidden md:flex md:flex-col md:w-60 md:shrink-0 md:min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant" data-stitch-vh="md:min-h-[1024px]===md:min-h-screen">
+    <div class="h-16 px-5 flex items-center gap-2.5 border-b border-light-outline-variant">
+      <div class="w-8 h-8 rounded bg-light-primary flex items-center justify-center text-light-on-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">candlestick_chart</span>
+      </div>
+      <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tracking-tight">Clearline</span>
+    </div>
+
+    <nav aria-label="Primary" class="flex-1 p-3 flex flex-col gap-1">
+      <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">space_dashboard</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+      </a>
+      <a href="../trades/Trades.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-primary text-light-on-primary">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">table_rows</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Trades</span>
+      </a>
+      <a href="../journal/Journal.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Journal</span>
+      </a>
+      <a href="../news/News.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">newspaper</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">News</span>
+      </a>
+      <a href="../signals/SignalsInbox.html" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inbox</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Signals</span>
+        </span>
+        <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-md tabular-nums">2</span>
+      </a>
+      <a href="../rules/Rules.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Rules</span>
+      </a>
+      <a href="../reviews/Reviews.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">summarize</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Reviews</span>
+      </a>
+      <a href="../settings/Settings.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-light-outline-variant flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Marcus Vance</p>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">$25,000 USD</p>
+        </div>
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Free</span>
+        </span>
+      </div>
+      <!-- COMPONENT: button-secondary -->
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Upgrade to Pro</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Shell -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Bar (64px, identical shell) -->
+    <header class="min-h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 md:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Trades</h1>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label class="sr-only" for="date-range-select">Date range</label>
+        <div class="relative">
+          <select id="date-range-select" class="appearance-none bg-light-surface-container-lowest border border-light-outline-variant rounded pl-2.5 pr-7 py-2 font-label text-label-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <option value="today">Today</option>
+            <option value="7d">Last 7 days</option>
+            <option value="30d" selected>Last 30 days</option>
+            <option value="all">All time</option>
+          </select>
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Import trades</span>
+        </button>
+
+        <button type="button" aria-label="Account menu" class="w-9 h-9 shrink-0 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-label text-label-md hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          MV
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="w-full max-w-[1200px] mx-auto p-4 pb-24 md:p-page-margin flex flex-col gap-gutter-md">
+
+      <!-- Filter Bar (Section 9.4) -->
+      <section aria-label="Filter trades" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-card-pad flex flex-col gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <div class="flex-1 min-w-[200px] relative">
+            <label for="trade-search" class="sr-only">Search trades</label>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input id="trade-search" type="text" placeholder="Search symbol, setup, or notes..." class="w-full pl-9 pr-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+
+          <label for="filter-symbol" class="sr-only">Symbol</label>
+          <select id="filter-symbol" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-label text-label-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <option value="ALL">All symbols</option>
+            <option value="XAUUSD">XAUUSD</option>
+            <option value="EURUSD">EURUSD</option>
+            <option value="GBPUSD">GBPUSD</option>
+            <option value="NAS100">NAS100</option>
+          </select>
+
+          <label for="filter-direction" class="sr-only">Direction</label>
+          <select id="filter-direction" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-label text-label-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <option value="ALL">All directions</option>
+            <option value="Buy">Buy</option>
+            <option value="Sell">Sell</option>
+          </select>
+
+          <label for="filter-status" class="sr-only">Rule status</label>
+          <select id="filter-status" class="rounded border border-light-outline-variant bg-light-surface-container-lowest px-3 py-2 font-label text-label-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <option value="ALL">All rule statuses</option>
+            <option value="within">Within rules</option>
+            <option value="broken">Broke rules</option>
+          </select>
+
+          <button id="btn-clear-filters" type="button" class="hidden px-2.5 py-2 font-label text-label-md text-light-primary hover:underline">Clear filters</button>
+
+          <button type="button" class="ml-auto inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Add trade</span>
+          </button>
+        </div>
+
+        <!-- Summary Strip -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-light-outline-variant">
+          <p id="trades-summary" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">
+            Showing <strong class="text-light-on-surface font-semibold">8</strong> of 52 trades · Filtered result: <strong class="text-positive font-semibold">+$1,297.50</strong> · Win rate <strong class="text-light-on-surface font-semibold">62.5%</strong>
+          </p>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Click any row to open its journal</span>
+        </div>
+      </section>
+
+      <!-- Trades Table -->
+      <section aria-label="All trades" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+        <div class="w-full overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-light-outline-variant bg-light-surface-container-low">
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Date</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Symbol</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Direction</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant text-right">Lots</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant text-right">Risk %</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant text-right">Result</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant text-right">R</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Setup</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Emotion</th>
+                <th scope="col" class="px-4 py-3 font-label text-label-md text-light-on-surface-variant">Rule status</th>
+              </tr>
+            </thead>
+            <tbody id="trades-tbody" class="divide-y divide-light-outline-variant"></tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <footer class="px-card-pad py-3 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-3 bg-light-surface-container-low">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Page 1 of 3 · 25 rows per page</span>
+          <div class="flex items-center gap-2">
+            <button type="button" disabled class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container text-light-on-surface-variant font-label text-label-md cursor-not-allowed">Previous</button>
+            <button type="button" class="px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container font-label text-label-md">Next</button>
+          </div>
+        </footer>
+      </section>
+
+      <footer class="pt-2 pb-4 text-center">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Clearline is for educational and informational discipline tracking only. Not financial advice, and not a recommendation to buy or sell.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Tab Bar -->
+  <nav aria-label="Mobile navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-5 h-16">
+    <a href="../dashboard/Dashboard.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">space_dashboard</span>
+      <span class="font-label text-label-md">Dashboard</span>
+    </a>
+    <a href="../trades/Trades.html" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-light-primary">
+      <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">table_rows</span>
+      <span class="font-label text-label-md">Trades</span>
+    </a>
+    <a href="../journal/Journal.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+      <span class="font-label text-label-md">Journal</span>
+    </a>
+    <a href="../rules/Rules.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+      <span class="font-label text-label-md">Rules</span>
+    </a>
+    <a href="../reviews/Reviews.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">summarize</span>
+      <span class="font-label text-label-md">Reviews</span>
+    </a>
+  </nav>
+
+  <script>
+    (function () {
+      var rows = [
+        { date: 'Dec 07, 10:18', symbol: 'XAUUSD', dir: 'Buy', lots: '0.40', risk: '0.80%', pnl: 290.00, r: '+1.45R', setup: 'London breakout', emotion: 'Calm', rule: 'Within rules', broken: false },
+        { date: 'Dec 07, 08:42', symbol: 'EURUSD', dir: 'Sell', lots: '1.20', risk: '0.95%', pnl: 130.00, r: '+0.55R', setup: 'Pullback', emotion: 'Calm', rule: 'Within rules', broken: false },
+        { date: 'Dec 06, 11:05', symbol: 'GBPUSD', dir: 'Buy', lots: '1.00', risk: '0.85%', pnl: -212.50, r: '-1.00R', setup: 'London breakout', emotion: 'Calm', rule: 'Within rules', broken: false },
+        { date: 'Dec 05, 13:20', symbol: 'XAUUSD', dir: 'Sell', lots: '0.70', risk: '1.40%', pnl: -350.00, r: '-1.00R', setup: 'Unplanned', emotion: 'Revenge', rule: 'Max risk', broken: true },
+        { date: 'Dec 05, 09:15', symbol: 'NAS100', dir: 'Buy', lots: '0.50', risk: '0.90%', pnl: 495.00, r: '+2.20R', setup: 'Pullback', emotion: 'Calm', rule: 'Within rules', broken: false },
+        { date: 'Dec 04, 10:04', symbol: 'EURUSD', dir: 'Buy', lots: '1.10', risk: '0.90%', pnl: 315.00, r: '+1.40R', setup: 'London breakout', emotion: 'Calm', rule: 'Within rules', broken: false },
+        { date: 'Dec 03, 14:40', symbol: 'GBPUSD', dir: 'Sell', lots: '0.90', risk: '0.95%', pnl: -160.00, r: '-0.67R', setup: 'Range fade', emotion: 'Rushed', rule: 'Outside session', broken: true },
+        { date: 'Dec 02, 09:30', symbol: 'XAUUSD', dir: 'Buy', lots: '0.45', risk: '0.90%', pnl: 790.00, r: '+3.51R', setup: 'London breakout', emotion: 'Calm', rule: 'Within rules', broken: false }
+      ];
+
+      function render() {
+        var q = document.getElementById('trade-search').value.trim().toLowerCase();
+        var sym = document.getElementById('filter-symbol').value;
+        var dir = document.getElementById('filter-direction').value;
+        var st = document.getElementById('filter-status').value;
+
+        var hasFilter = q !== '' || sym !== 'ALL' || dir !== 'ALL' || st !== 'ALL';
+        document.getElementById('btn-clear-filters').classList.toggle('hidden', !hasFilter);
+
+        var filtered = rows.filter(function (r) {
+          if (sym !== 'ALL' && r.symbol !== sym) return false;
+          if (dir !== 'ALL' && r.dir !== dir) return false;
+          if (st === 'within' && r.broken) return false;
+          if (st === 'broken' && !r.broken) return false;
+          if (q && (r.symbol.toLowerCase().indexOf(q) === -1 && r.setup.toLowerCase().indexOf(q) === -1 && r.emotion.toLowerCase().indexOf(q) === -1)) return false;
+          return true;
+        });
+
+        var tbody = document.getElementById('trades-tbody');
+        if (!filtered.length) {
+          tbody.innerHTML = '<tr><td colspan="10" class="px-4 py-8 text-center font-body text-body-md text-light-on-surface-variant">No trades match these filters.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(function (r) {
+          var dirClass = r.dir === 'Buy' ? 'text-positive' : 'text-negative';
+          var pnlClass = r.pnl >= 0 ? 'text-positive' : 'text-negative';
+          var pnlText = (r.pnl >= 0 ? '+$' : '-$') + Math.abs(r.pnl).toFixed(2);
+          var badge = r.broken
+            ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-negative-container text-on-negative-container font-label text-label-md"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>' + r.rule + '</span>'
+            : '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-positive-container text-on-positive-container font-label text-label-md"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Within rules</span>';
+
+          return (
+            '<tr onclick="window.location=\'../journal/Journal.html\'" class="cursor-pointer hover:bg-light-surface-container-low transition-colors duration-state-change">' +
+              '<td class="px-4 py-3 whitespace-nowrap font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + r.date + '</td>' +
+              '<td class="px-4 py-3 whitespace-nowrap font-label text-label-lg text-light-on-surface">' + r.symbol + '</td>' +
+              '<td class="px-4 py-3 whitespace-nowrap font-label text-label-md ' + dirClass + '">' + r.dir + '</td>' +
+              '<td class="px-4 py-3 whitespace-nowrap text-right font-mono text-mono-sm text-light-on-surface tabular-nums">' + r.lots + '</td>' +
+              '<td class="px-4 py-3 whitespace-nowrap text-right font-mono text-mono-sm tabular-nums ' + (r.broken ? 'text-negative font-semibold' : 'text-light-on-surface') + '">' + r.risk + '</td>' +
+              '<td class="px-4 py-3 whitespace-nowrap text-right font-body text-body-md tabular-nums ' + pnlClass + '">' + pnlText + '</td>' +
+              '<td class="px-4 py-3 whitespace-nowrap text-right font-mono text-mono-sm tabular-nums ' + pnlClass + '">' + r.r + '</td>' +
+              '<td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant font-label text-label-md">' + r.setup + '</span></td>' +
+              '<td class="px-4 py-3 whitespace-nowrap font-body text-body-sm text-light-on-surface-variant">' + r.emotion + '</td>' +
+              '<td class="px-4 py-3 whitespace-nowrap">' + badge + '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      ['trade-search', 'filter-symbol', 'filter-direction', 'filter-status'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', render);
+        document.getElementById(id).addEventListener('change', render);
+      });
+
+      document.getElementById('btn-clear-filters').addEventListener('click', function () {
+        document.getElementById('trade-search').value = '';
+        document.getElementById('filter-symbol').value = 'ALL';
+        document.getElementById('filter-direction').value = 'ALL';
+        document.getElementById('filter-status').value = 'ALL';
+        render();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

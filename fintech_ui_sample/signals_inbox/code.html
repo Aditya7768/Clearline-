@@ -1,0 +1,515 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signals Inbox — Clearline</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'positive': '#15803D',
+        'on-positive': '#FFFFFF',
+        'positive-container': '#DCFCE7',
+        'on-positive-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'negative': '#BA1A1A',
+        'on-negative': '#FFFFFF',
+        'negative-container': '#FFDAD6',
+        'on-negative-container': '#93000A',
+        'light-primary': '#00355F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F4C81',
+        'light-on-primary-container': '#EAF1FF',
+        'light-secondary': '#4F6076',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D2E4FF',
+        'light-on-secondary-container': '#203146',
+        'light-tertiary': '#532800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#743B00',
+        'light-on-tertiary-container': '#FFDCC4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F9FE',
+        'light-on-background': '#191C1F',
+        'light-surface': '#F9F9FE',
+        'light-surface-dim': '#D9DADF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F3F8',
+        'light-surface-container': '#EDEDF3',
+        'light-surface-container-high': '#E7E8ED',
+        'light-surface-container-highest': '#E2E2E7',
+        'light-on-surface': '#191C1F',
+        'light-surface-variant': '#DEE2ED',
+        'light-on-surface-variant': '#42474F',
+        'light-outline': '#727780',
+        'light-outline-variant': '#C2C7D1',
+        'light-inverse-surface': '#2E3034',
+        'light-inverse-on-surface': '#F0F0F5',
+        'light-inverse-primary': '#A0C9FF',
+        'dark-primary': '#A0C9FF',
+        'dark-on-primary': '#00325A',
+        'dark-primary-container': '#0F4C81',
+        'dark-on-primary-container': '#EAF1FF',
+        'dark-secondary': '#B6C8E2',
+        'dark-on-secondary': '#203146',
+        'dark-secondary-container': '#37485E',
+        'dark-on-secondary-container': '#D2E4FF',
+        'dark-tertiary': '#FFB780',
+        'dark-on-tertiary': '#4E2600',
+        'dark-tertiary-container': '#743B00',
+        'dark-on-tertiary-container': '#FFDCC4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111317',
+        'dark-on-background': '#E2E2E7',
+        'dark-surface': '#111317',
+        'dark-surface-dim': '#111317',
+        'dark-surface-bright': '#37393D',
+        'dark-surface-container-lowest': '#0C0E12',
+        'dark-surface-container-low': '#191C1F',
+        'dark-surface-container': '#1D2023',
+        'dark-surface-container-high': '#282A2E',
+        'dark-surface-container-highest': '#333539',
+        'dark-on-surface': '#E2E2E7',
+        'dark-surface-variant': '#42474F',
+        'dark-on-surface-variant': '#C2C7D1',
+        'dark-outline': '#8C919A',
+        'dark-outline-variant': '#42474F',
+        'dark-inverse-surface': '#E2E2E7',
+        'dark-inverse-on-surface': '#2E3034',
+        'dark-inverse-primary': '#2D6197',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'card-pad': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-sm': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&amp;family=Commissioner:wght@400;600&amp;family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col md:flex-row pb-24 md:pb-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Desktop Sidebar (240px fixed, identical shell) -->
+  <aside class="hidden md:flex md:flex-col md:w-60 md:shrink-0 md:min-h-[1024px] bg-light-surface-container-lowest border-r border-light-outline-variant" data-stitch-vh="md:min-h-[1024px]===md:min-h-screen">
+    <!-- Brand Logo -->
+    <div class="h-16 px-5 flex items-center gap-2.5 border-b border-light-outline-variant">
+      <div class="w-8 h-8 rounded bg-light-primary flex items-center justify-center text-light-on-primary">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">candlestick_chart</span>
+      </div>
+      <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tracking-tight">Clearline</span>
+    </div>
+
+    <!-- Primary Navigation -->
+    <nav aria-label="Primary" class="flex-1 p-3 flex flex-col gap-1">
+      <a href="../dashboard/Dashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">space_dashboard</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">table_rows</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Trades</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Journal</span>
+      </a>
+      <a href="../news/News.html" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">newspaper</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">News</span>
+      </a>
+      <a href="#" aria-current="page" class="flex items-center justify-between gap-2 px-3 py-2.5 rounded bg-light-primary text-light-on-primary">
+        <span class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">inbox</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Signals</span>
+        </span>
+        <span id="sidebar-signal-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md tabular-nums">2</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Rules</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">summarize</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Reviews</span>
+      </a>
+      <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+      </a>
+    </nav>
+
+    <!-- Account & Plan Footer -->
+    <div class="p-4 border-t border-light-outline-variant flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Marcus Vance</p>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">$25,000 USD</p>
+        </div>
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Free</span>
+        </span>
+      </div>
+      <!-- COMPONENT: button-secondary -->
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">Upgrade to Pro</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Shell -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Bar (64px, identical shell) -->
+    <header class="min-h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-4 md:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Signals Inbox</h1>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label class="sr-only" for="date-range-select">Date range</label>
+        <div class="relative">
+          <select id="date-range-select" class="appearance-none bg-light-surface-container-lowest border border-light-outline-variant rounded pl-2.5 pr-7 py-2 font-label text-label-md text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+            <option value="today">Today</option>
+            <option value="7d">Last 7 days</option>
+            <option value="30d" selected>Last 30 days</option>
+            <option value="all">All time</option>
+          </select>
+        </div>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md whitespace-nowrap">Import trades</span>
+        </button>
+
+        <button type="button" aria-label="Account menu" class="w-9 h-9 shrink-0 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center font-label text-label-md hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+          MV
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="w-full max-w-[1200px] mx-auto p-4 pb-24 md:p-page-margin flex flex-col gap-gutter-md">
+
+      <!-- Guardrails Status Strip (Section 13.6) -->
+      <section aria-label="Playbook guardrails" class="rounded-md bg-positive-container border border-positive/25 px-card-pad py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[20px] text-on-positive-container" aria-hidden="true">verified_user</span>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-positive-container">
+            <strong class="font-semibold">Guardrails active:</strong> Clear to trade · Position size capped at <span class="font-mono text-mono-sm tabular-nums">1.0%</span> risk ($250) · 1 trade slot left today.
+          </p>
+        </div>
+        <a href="#" data-design-text-token="label-md" class="font-label text-label-md text-on-positive-container underline">Manage playbooks</a>
+      </section>
+
+      <!-- Filter Tabs -->
+      <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md px-card-pad pt-2">
+        <div role="tablist" aria-label="Signal status filter" class="flex items-center gap-1 overflow-x-auto">
+          <button role="tab" data-status-filter="all" aria-selected="true" class="px-4 py-2.5 border-b-2 border-light-primary text-light-primary whitespace-nowrap font-label text-label-lg">All (5)</button>
+          <button role="tab" data-status-filter="alerted" aria-selected="false" class="px-4 py-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap font-label text-label-lg">Alerted (2)</button>
+          <button role="tab" data-status-filter="taken" aria-selected="false" class="px-4 py-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap font-label text-label-lg">Taken (1)</button>
+          <button role="tab" data-status-filter="skipped" aria-selected="false" class="px-4 py-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap font-label text-label-lg">Skipped (1)</button>
+          <button role="tab" data-status-filter="expired" aria-selected="false" class="px-4 py-2.5 border-b-2 border-transparent text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap font-label text-label-lg">Expired (1)</button>
+        </div>
+      </div>
+
+      <!-- Signals List -->
+      <section aria-label="Fired playbook signals" id="signals-container" class="flex flex-col gap-gutter-md"></section>
+
+      <!-- Risk & Playbook Disclaimer (Section 13.10 & 15.10) -->
+      <footer class="pt-2 pb-4 text-center flex flex-col gap-1">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+          Playbooks evaluate your own rules. Past results do not show future results. Trading leveraged products can lose more than expected. This is not financial advice.
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Tab Bar (<768px) -->
+  <nav aria-label="Mobile navigation" class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-5 h-16">
+    <a href="../dashboard/Dashboard.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">space_dashboard</span>
+      <span class="font-label text-label-md">Dashboard</span>
+    </a>
+    <a href="#" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">table_rows</span>
+      <span class="font-label text-label-md">Trades</span>
+    </a>
+    <a href="../news/News.html" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">newspaper</span>
+      <span class="font-label text-label-md">News</span>
+    </a>
+    <a href="#" aria-current="page" class="flex flex-col items-center justify-center gap-0.5 text-light-primary">
+      <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">inbox</span>
+      <span class="font-label text-label-md">Signals</span>
+    </a>
+    <a href="#" class="flex flex-col items-center justify-center gap-0.5 text-light-on-surface-variant">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+      <span class="font-label text-label-md">Rules</span>
+    </a>
+  </nav>
+
+  <script data-stitch-original-script="0cf8a0d926ea05ad===../../images/signal_eurusd_setup.jpg|||f550fa14798ef6a9===../../images/signal_xauusd_setup.jpg|||563184f574a59e93===../../images/signal_gbpusd_setup.jpg|||0cf8a0d926ea05ad===../../images/signal_eurusd_setup.jpg|||563184f574a59e93===../../images/signal_gbpusd_setup.jpg">
+    (function () {
+      var signals = [
+        {
+          id: 'sig-101',
+          playbook: 'USD hawkish surprise',
+          mode: 'Paper',
+          pair: 'EURUSD',
+          direction: 'Sell',
+          firedAt: 'Dec 07, 08:32 (24m ago)',
+          status: 'alerted',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrAYxNZakOtQo8ofi_hmU8YgSuU_db6rnjkKXRozqb24JdCzfFAUQxeLCTobfcoQE2WJ6zviUNO7mwPL9474DYT-dOEbQ5IpjUcA3K1sHcMDyFjJOEIcZN3J1C5-u9uPdFNBlnIdkT-O4w5epx8ZJfKxjp_D-NSQUcUriB4nmVoxPetVghmPm26Jcba2rP311R418AWd54uBb0H4dxQRFFNcY4hO1wVQhf0dYsZBH7y2PNHAkDZS4QIRvs91laQ',
+          imageAlt: 'EURUSD 15-minute price action snapshot showing bearish breakdown',
+          conditions: [
+            'USD 1h sentiment +0.54 (>= 0.50)',
+            '4 headlines in 1h (>= 3)',
+            'Jobless Claims beat (+1.12 surprise)',
+            'Spread 0.8 pips (<= 1.5)'
+          ],
+          pastCases: 'Past cases: 63, down 1h later in 56%, average -3.2 pips. Small sample, weak evidence.'
+        },
+        {
+          id: 'sig-102',
+          playbook: 'Gold risk-off momentum',
+          mode: 'Paper',
+          pair: 'XAUUSD',
+          direction: 'Buy',
+          firedAt: 'Dec 07, 08:15 (41m ago)',
+          status: 'alerted',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCR76nOaxEAR4lT7BBS_-dLENNG11yEuHgwIzjLT4UcbOEiGnermIhBtZOcg2N0m9Er7Vl8U7VPgBgzt8Ca19qV9T_GH9sChjR9FV00cNH1n2p9T2oWHe_EcBt9xai3rJRvBmd_oguMZG83Qu-M4gW2X4wVAg3rUfC5yUpQDV-XbYFPlUOS28I7UMdyYToUNBWc5kBYSlXYp0tqOdaQz1FI--2rEGwn_EIpfsddZcivVN-C1VS9a9ftdz26fA',
+          imageAlt: 'XAUUSD 15-minute price action snapshot showing bullish breakout',
+          conditions: [
+            'XAU 1h sentiment +0.34 (>= 0.30)',
+            '5 headlines in 1h (>= 3)',
+            'London session active',
+            'Status: Clear to trade'
+          ],
+          pastCases: 'Past cases: 48, up 1h later in 58%, average +2.4 pts. Small sample, weak evidence.'
+        },
+        {
+          id: 'sig-100',
+          playbook: 'UK GDP beat',
+          mode: 'Live',
+          pair: 'GBPUSD',
+          direction: 'Buy',
+          firedAt: 'Dec 07, 05:04',
+          status: 'taken',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrABmEtmZbbcHaIUM9kCrb20pKPPMs1ebPRmoFO3-lT6O_uqz9B6S4q2OPCVfYOMhrqXLumACFsIkSLygG7ZVoSkLyg9a_0u1xvOOtccDvOdOhxih3sSSdBmkOozgx36VpgegRhIB_N-t77x3nouhVGbJ9vAM9lcAad0EHZCDYo3xaplG7tm29KTe4Me6OB0ByEt92OCIArB5WIw9tvYOoxKxPdUc9r4Hg6k3Q_PcYUp33sRhZaN3v2ilF_AUCw',
+          imageAlt: 'GBPUSD 15-minute price action snapshot showing upward trend channel',
+          conditions: [
+            'UK GDP surprise +1.05 (>= 0.80)',
+            'GBP 1h sentiment +0.28 (>= 0.20)',
+            'Spread 1.1 pips (<= 1.5)'
+          ],
+          pastCases: 'Past cases: 41, up 1h later in 54%, average +4.8 pips. Small sample, weak evidence.'
+        },
+        {
+          id: 'sig-099',
+          playbook: 'Eurozone miss fade',
+          mode: 'Paper',
+          pair: 'EURUSD',
+          direction: 'Sell',
+          firedAt: 'Dec 06, 09:10',
+          status: 'skipped',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrAYxNZakOtQo8ofi_hmU8YgSuU_db6rnjkKXRozqb24JdCzfFAUQxeLCTobfcoQE2WJ6zviUNO7mwPL9474DYT-dOEbQ5IpjUcA3K1sHcMDyFjJOEIcZN3J1C5-u9uPdFNBlnIdkT-O4w5epx8ZJfKxjp_D-NSQUcUriB4nmVoxPetVghmPm26Jcba2rP311R418AWd54uBb0H4dxQRFFNcY4hO1wVQhf0dYsZBH7y2PNHAkDZS4QIRvs91laQ',
+          imageAlt: 'EURUSD 15-minute price action snapshot showing support test',
+          conditions: [
+            'EUR 1h sentiment -0.32 (<= -0.25)',
+            'Industrial Prod miss (-0.95)',
+            'London session active'
+          ],
+          pastCases: 'Past cases: 29 (<30 matches). Not enough history to report an average.'
+        },
+        {
+          id: 'sig-098',
+          playbook: 'USD hawkish surprise',
+          mode: 'Paper',
+          pair: 'USDJPY',
+          direction: 'Buy',
+          firedAt: 'Dec 05, 11:45',
+          status: 'expired',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrABmEtmZbbcHaIUM9kCrb20pKPPMs1ebPRmoFO3-lT6O_uqz9B6S4q2OPCVfYOMhrqXLumACFsIkSLygG7ZVoSkLyg9a_0u1xvOOtccDvOdOhxih3sSSdBmkOozgx36VpgegRhIB_N-t77x3nouhVGbJ9vAM9lcAad0EHZCDYo3xaplG7tm29KTe4Me6OB0ByEt92OCIArB5WIw9tvYOoxKxPdUc9r4Hg6k3Q_PcYUp33sRhZaN3v2ilF_AUCw',
+          imageAlt: 'USDJPY 15-minute price action snapshot showing higher lows',
+          conditions: [
+            'USD 1h sentiment +0.51 (>= 0.50)',
+            '4 headlines in 1h (>= 3)'
+          ],
+          pastCases: 'Past cases: 52, up 1h later in 52%, average +3.9 pips. Small sample, weak evidence.'
+        }
+      ];
+
+      var activeFilter = 'all';
+
+      function getStatusBadge(status) {
+        if (status === 'alerted') return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Alerted</span>';
+        if (status === 'taken') return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-positive-container text-on-positive-container font-label text-label-md">Taken</span>';
+        if (status === 'skipped') return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md">Skipped</span>';
+        return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant font-label text-label-md">Expired</span>';
+      }
+
+      function renderSignals() {
+        var container = document.getElementById('signals-container');
+        var list = signals.filter(function (s) {
+          return activeFilter === 'all' || s.status === activeFilter;
+        });
+
+        if (!list.length) {
+          container.innerHTML = '<div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-8 text-center font-body text-body-md text-light-on-surface-variant">No signals in this status.</div>';
+          return;
+        }
+
+        container.innerHTML = list.map(function (s) {
+          var dirColor = s.direction === 'Buy' ? 'text-positive' : 'text-negative';
+          var condChips = s.conditions.map(function (c) {
+            return '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-sm bg-light-surface-container-low border border-light-outline-variant font-body text-body-sm text-light-on-surface"><span class="material-symbols-outlined text-[14px] text-positive" aria-hidden="true">check</span>' + c + '</span>';
+          }).join('');
+
+          var actionButtons = s.status === 'alerted'
+            ? '<div class="flex flex-wrap items-center gap-2 pt-3 border-t border-light-outline-variant">' +
+                '<button type="button" data-action="prepare" data-id="' + s.id + '" class="px-3.5 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-md">Prepare trade</button>' +
+                '<button type="button" data-action="taken" data-id="' + s.id + '" class="px-3.5 py-2 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-label text-label-md">Mark as taken</button>' +
+                '<button type="button" data-action="skip" data-id="' + s.id + '" class="px-3.5 py-2 rounded text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-md">Skip</button>' +
+              '</div>'
+            : '';
+
+          return (
+            '<article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-card-pad flex flex-col gap-3">' +
+              '<header class="flex flex-wrap items-center justify-between gap-3">' +
+                '<div class="flex flex-wrap items-center gap-2.5">' +
+                  '<h2 class="font-headline text-headline-md text-light-on-surface">' + s.playbook + '</h2>' +
+                  '<span class="px-2 py-0.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-label text-label-md">' + s.mode + '</span>' +
+                  '<span class="font-label text-label-lg text-light-on-surface">' + s.pair + '</span>' +
+                  '<span class="font-label text-label-md ' + dirColor + '">' + s.direction + '</span>' +
+                '</div>' +
+                '<div class="flex items-center gap-3">' +
+                  '<span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + s.firedAt + '</span>' +
+                  getStatusBadge(s.status) +
+                '</div>' +
+              '</header>' +
+              '<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">' +
+                '<div class="flex flex-col gap-2.5 min-w-0 flex-1">' +
+                  '<div class="flex flex-wrap gap-2">' + condChips + '</div>' +
+                  '<p class="font-body text-body-sm text-light-on-surface-variant">' + s.pastCases + '</p>' +
+                '</div>' +
+                '<img src="' + s.image + '" alt="' + s.imageAlt + '" class="w-full sm:w-48 aspect-video object-cover rounded border border-light-outline-variant shrink-0" />' +
+              '</div>' +
+              actionButtons +
+            '</article>'
+          );
+        }).join('');
+
+        container.querySelectorAll('[data-action]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var id = btn.getAttribute('data-id');
+            var act = btn.getAttribute('data-action');
+            signals.forEach(function (sig) {
+              if (sig.id === id) {
+                if (act === 'skip') sig.status = 'skipped';
+                if (act === 'taken' || act === 'prepare') sig.status = 'taken';
+              }
+            });
+            renderSignals();
+          });
+        });
+      }
+
+      document.querySelectorAll('[data-status-filter]').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          document.querySelectorAll('[data-status-filter]').forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('border-light-primary', 'text-light-primary');
+            t.classList.add('border-transparent', 'text-light-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('border-light-primary', 'text-light-primary');
+          tab.classList.remove('border-transparent', 'text-light-on-surface-variant');
+          activeFilter = tab.getAttribute('data-status-filter');
+          renderSignals();
+        });
+      });
+
+      renderSignals();
+    })();
+  </script>
+
+
+</body></html>
