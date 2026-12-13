@@ -17,7 +17,7 @@ type FinnhubNews = {
 async function fetchCategory(category: string, key: string): Promise<FinnhubNews[]> {
   const res = await fetch(`https://finnhub.io/api/v1/news?category=${category}`, {
     headers: { "X-Finnhub-Token": key },
-    next: { revalidate: 300 },
+    next: { revalidate: 60 },
   });
   if (!res.ok) throw new Error(`Finnhub ${category} returned HTTP ${res.status}`);
   return (await res.json()) as FinnhubNews[];

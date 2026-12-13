@@ -428,6 +428,45 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return () => clearTimeout(timer);
   }, [trades, syncUserId, tradesLoaded]);
 
+  // --- Real headlines from /api/news (Finnhub), refreshed every minute ---
+  useEffect(() => {
+    let cancelled = false;
+    const load = async () => {
+      try {
+        const res = await fetch("/api/news");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (cancelled || !Array.isArray(data.items)) return;
+        setHeadlines(data.items as HeadlineItem[]);
+        setLastNewsUpdateMs(Date.now());
+      } catch (err) {
+        console.error("Could not load news:", err);
+      }
+    };
+    load();
+    const t = setInterval(load, 60000);
+    return () => {
+      cancelled = true;
+      clearInterval(t);
+    };
+  }, []);
+
+  // --- Economic calendar from /api/calendar (manually curated file) ---
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/calendar")
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((data) => {
+        if (!cancelled && Array.isArray(data.events)) {
+          setNewsEvents(data.events as NewsEvent[]);
+        }
+      })
+      .catch((err) => console.error("Could not load calendar:", err));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const isNewsStale = nowMs - lastNewsUpdateMs > 60000;
 
   const toggleDarkMode = useCallback(() => {

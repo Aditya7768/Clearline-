@@ -1,0 +1,8 @@
+{
+  "note": "Hand-curated calendar. Edit weekly: date (YYYY-MM-DD), timeUtc (HH:mm in UTC). Fill actual after the release. Entries with 'edit-me' in the id are PLACEHOLDERS: verify the date and time from an official source before showing them.",
+  "events": [
+    { "id": "jobless-claims-2026-12-17", "currency": "USD", "impact": "medium", "event": "Initial Jobless Claims", "date": "2026-12-17", "timeUtc": "13:30", "actual": null, "forecast": null, "previous": null, "unit": "K" },
+    { "id": "us-cpi-edit-me", "currency": "USD", "impact": "high", "event": "US CPI (m/m)", "date": "2026-12-16", "timeUtc": "13:30", "actual": null, "forecast": null, "previous": null, "unit": "%" },
+    { "id": "uk-gdp-edit-me", "currency": "GBP", "impact": "medium", "event": "UK GDP (m/m)", "date": "2026-12-17", "timeUtc": "07:00", "actual": null, "forecast": null, "previous": null, "unit": "%" }
+  ]
+}

@@ -15,8 +15,8 @@ export const DEMO_USER_ID = "00000000-0000-4000-8000-000000000001";
 
 export const DEFAULT_PROFILE: Profile = {
   id: DEMO_USER_ID,
-  email: "marcus@vancecapital.io",
-  name: "Marcus Vance",
+  email: "",
+  name: "Trader",
   currency: "USD",
   accountSize: 25000,
   timezone: "America/Los_Angeles",
