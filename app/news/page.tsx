@@ -302,14 +302,6 @@ export default function NewsPage() {
             <Bell className="w-3.5 h-3.5" />
             Notify me
           </Button>
-          <Button
-            size="sm"
-            variant="primary"
-            onClick={simulateLiveHeadlineAndRelease}
-          >
-            <RefreshCw className="w-3.5 h-3.5" />
-            Simulate live release
-          </Button>
         </div>
       </Card>
 

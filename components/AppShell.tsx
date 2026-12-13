@@ -309,7 +309,7 @@ export function AppShell({
           {/* Disclaimer Footer (Section 5 & Section 13) */}
           <footer className="mt-auto pt-4 pb-4 text-center border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50">
             <p className="font-body text-[13px] text-light-on-surface-variant dark:text-dark-on-surface-variant">
-              Clearline is for educational and informational discipline tracking only. Not financial advice, and not a recommendation to buy or sell.
+              Clearline is for educational and informational purposes only. Not financial advice, and not a recommendation to buy or sell.
             </p>
           </footer>
         </main>
