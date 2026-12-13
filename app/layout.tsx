@@ -22,9 +22,9 @@ const splineMono = Spline_Sans_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Clearline — Trading Discipline Platform",
+  title: "Clearline — News and Trade with Guardrails",
   description:
-    "Record your trades, check every entry against your rules, and see clearly whether you are clear to trade today.",
+    "See market news and manage your trades in one place, with guardrails that keep every entry within your rules.",
 };
 
 export default function RootLayout({

@@ -10,7 +10,7 @@ import { useStore } from "@/lib/store";
 export default function LoginPage() {
   const router = useRouter();
   const { signIn, loadDemoDataset } = useStore();
-  const [email, setEmail] = useState("marcus@vancecapital.io");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("clearline123");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -44,7 +44,7 @@ export default function LoginPage() {
           <div>
             <h1 className="font-headline text-[20px] font-bold">Log in</h1>
             <p className="font-body text-[13px] text-light-on-surface-variant mt-0.5">
-              Check your trading discipline and daily risk limits.
+              News and trades with guardrails, in one place.
             </p>
           </div>
 
@@ -104,7 +104,7 @@ export default function LoginPage() {
         </Card>
 
         <p className="text-center font-body text-[12px] text-light-on-surface-variant">
-          Clearline is for educational and informational discipline tracking only. Not financial advice.
+          Clearline is for educational and informational purposes only. Not financial advice.
         </p>
       </div>
     </div>
