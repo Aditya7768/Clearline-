@@ -32,6 +32,7 @@ import {
   SUPPORTED_CURRENCIES,
 } from "@/lib/sentiment";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import { loadTrades, saveTrades } from "@/lib/trades-sync";
 import {
   isDuplicateTrade,
   validateAndNormalizeTrade,
@@ -376,6 +377,57 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     return () => clearInterval(hb);
   }, []);
 
+  // --- Supabase trade sync: real user id, load on login, save on change ---
+  const [syncUserId, setSyncUserId] = useState<string | null>(null);
+  const [tradesLoaded, setTradesLoaded] = useState(false);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    const sb = createSupabaseBrowserClient();
+    if (!sb) return;
+    let cancelled = false;
+    let lastUid: string | null | undefined = undefined;
+    const { data: sub } = sb.auth.onAuthStateChange((_event, session) => {
+      const uid = session?.user?.id ?? null;
+      if (uid === lastUid) return;
+      lastUid = uid;
+      if (!uid) {
+        setSyncUserId(null);
+        setTradesLoaded(false);
+        setIsAuthenticated(false);
+        return;
+      }
+      setSyncUserId(uid);
+      setProfile((p) => ({ ...p, id: uid, email: session?.user?.email ?? p.email }));
+      setIsAuthenticated(true);
+      loadTrades(sb, uid).then(({ trades: rows, error }) => {
+        if (cancelled) return;
+        if (error) {
+          console.error("Could not load trades:", error);
+          return;
+        }
+        setTrades(rows);
+        setTradesLoaded(true);
+      });
+    });
+    return () => {
+      cancelled = true;
+      sub.subscription.unsubscribe();
+    };
+  }, [hydrated]);
+
+  useEffect(() => {
+    if (!syncUserId || !tradesLoaded) return;
+    const sb = createSupabaseBrowserClient();
+    if (!sb) return;
+    const timer = setTimeout(() => {
+      saveTrades(sb, syncUserId, trades).then((err) => {
+        if (err) console.error("Trade sync failed:", err);
+      });
+    }, 800);
+    return () => clearTimeout(timer);
+  }, [trades, syncUserId, tradesLoaded]);
+
   const isNewsStale = nowMs - lastNewsUpdateMs > 60000;
 
   const toggleDarkMode = useCallback(() => {
@@ -450,6 +502,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   );
 
   const signOut = useCallback(async () => {
+    setTrades([]);
     const sb = createSupabaseBrowserClient();
     if (sb) {
       await sb.auth.signOut();
