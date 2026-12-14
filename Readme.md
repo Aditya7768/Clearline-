@@ -22,3 +22,12 @@ Rules (guardrails) – set limits and every trade is checked against them. Rule 
 News – a headlines feed tagged by currency and direction (Hawkish, Dovish, Risk-on and so on), a currency sentiment board, an economic calendar, and a view of how your trades performed around news.
 Trading console – paper and broker modes with position limits and a kill switch.
 Accounts – email and password sign-in through Supabase.
+The rules engine
+Rule	Broken when
+Max risk per trade	a trade risks more than the limit
+Max daily loss	the day's total loss reaches the limit
+Max trades per day	one more trade is opened than allowed
+Allowed sessions	a trade opens outside the time window
+Require stop loss	a trade has no stop loss
+Cool-down after a loss	a trade opens within the window after a loss
+News mode (Avoid or Ignore)	a trade opens close to a scheduled high-impact release
