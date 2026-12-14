@@ -31,3 +31,11 @@ Allowed sessions	a trade opens outside the time window
 Require stop loss	a trade has no stop loss
 Cool-down after a loss	a trade opens within the window after a loss
 News mode (Avoid or Ignore)	a trade opens close to a scheduled high-impact release
+Defaults for new users: 1% risk per trade, 3% daily loss, 3 trades per day. Rules only warn and record. They never block orders.
+
+Product principles
+One question per screen.
+Plain words: "You broke your max risk rule", not "Risk parameter violation."
+Never shame. Rule breaks are shown as information, with the cost in money.
+Every empty screen has one next action.
+No signals, no advice.
