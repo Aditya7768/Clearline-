@@ -9,3 +9,8 @@ The home screen answers one question: am I clear to trade today, or should I sto
 Live demo: https://clearline-mu.vercel.app
 
 Clearline is for educational and informational purposes only. It is not financial advice and not a recommendation to buy or sell. It gives no buy or sell signals and does not place trades.
+Who it is for
+
+Retail forex, gold and futures traders who already have a strategy but are inconsistent. They keep a spreadsheet or no journal at all, and give up on journals because manual entry is tedious.
+
+The core job: "Tell me honestly whether I followed my own rules, and what it cost me when I didn't."
