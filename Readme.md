@@ -14,3 +14,11 @@ Who it is for
 Retail forex, gold and futures traders who already have a strategy but are inconsistent. They keep a spreadsheet or no journal at all, and give up on journals because manual entry is tedious.
 
 The core job: "Tell me honestly whether I followed my own rules, and what it cost me when I didn't."
+Features
+Dashboard – status banner (clear to trade, news window, or stop for today), loss and trade-count meters, stat cards (today's result, win rate, profit factor, discipline score), equity curve, breakdowns by symbol, weekday, setup and emotion, and recent trades.
+Trades – a filterable, sortable table with pagination. Add trades by hand, with quick add, or by CSV import. Edit, clone, close open trades, and soft-delete.
+Journal – review one trade at a time: rule check, "did you follow your plan?" switch, setup and emotion tags, and auto-saving notes.
+Rules (guardrails) – set limits and every trade is checked against them. Rule changes are versioned, so a past trade is judged by the rules that were active when it opened.
+News – a headlines feed tagged by currency and direction (Hawkish, Dovish, Risk-on and so on), a currency sentiment board, an economic calendar, and a view of how your trades performed around news.
+Trading console – paper and broker modes with position limits and a kill switch.
+Accounts – email and password sign-in through Supabase.
