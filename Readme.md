@@ -135,3 +135,9 @@ This repository is shared for viewing and portfolio purposes only. You may not c
 ## Disclaimer
 
 Clearline describes how headlines read and checks trades against rules you set. It does not forecast markets and does not give financial advice.
+
+## Troubleshooting
+
+- **News page shows 0 headlines:** check that FINNHUB_API_KEY is set in the Vercel environment variables, then redeploy. Test the feed by opening /api/news on the deployed site.
+- **Trades or rules not saving:** confirm NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY are set and that your Supabase row level security policies allow access.
+- **Changes to environment variables have no effect:** Vercel only applies them after a new deployment.
