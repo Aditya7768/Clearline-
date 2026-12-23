@@ -6,6 +6,8 @@ import {
   SOURCE_WEIGHTS,
 } from "@/worker/index";
 
+export const dynamic = "force-dynamic";
+
 type FinnhubNews = {
   id: number;
   headline: string;
@@ -17,7 +19,7 @@ type FinnhubNews = {
 async function fetchCategory(category: string, key: string): Promise<FinnhubNews[]> {
   const res = await fetch(`https://finnhub.io/api/v1/news?category=${category}`, {
     headers: { "X-Finnhub-Token": key },
-    next: { revalidate: 60 },
+    cache: "no-store",
   });
   if (!res.ok) throw new Error(`Finnhub ${category} returned HTTP ${res.status}`);
   return (await res.json()) as FinnhubNews[];
